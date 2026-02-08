@@ -1,70 +1,42 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - MVC_practice</title>
     <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/MVC_practice.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/MVC_practice.styles.css" asp-append-version="true"/>
 </head>
 <body>
-    @* <header>
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
-            <div class="container-fluid">
-                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
-                    🎓 StudentMS
-                </a>
+<div class="layout">
 
-                <div class="collapse navbar-collapse">
-                    <ul class="navbar-nav ms-auto gap-2">
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Student" asp-action="Index">Students</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Enrollment" asp-action="Index">Enrollments</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" asp-controller="Courses" asp-action="Index">Courses</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header> *@
-
-    @* <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div> *@
-
-    <div class="d-flex vh-100">
-
-        <!-- Sidebar -->
-        <partial name="_Sidebar" />
-
-        <!-- Main Content -->
-        <div class="flex-grow-1 d-flex flex-column">
-
-            <!-- Navbar -->
-            <partial name="_Navbar" />
-
-            <div class=flex-grow-1 p-4">
-                @RenderBody()
-            </div>
-
-        </div>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <partial name="_Sidebar"/>
     </div>
-    @* <footer class="border-top footer text-muted">
+
+    <!-- Main Area -->
+    <div class="main">
+
+        <partial name="_Navbar"/>
+
+        <div class="content">
+            @RenderBody()
+        </div>
+
+    </div>
+
+</div>
+@* <footer class="border-top footer text-muted">
         <div class="container">
             &copy; 2026 - MVC_practice - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
     </footer> *@
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-    @await RenderSectionAsync("Scripts", required: false)
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", false)
 </body>
 </html>

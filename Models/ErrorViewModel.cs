@@ -1,9 +1,8 @@
-namespace MVC_practice.Models
-{
-    public class ErrorViewModel
-    {
-        public string? RequestId { get; set; }
+namespace MVC_practice.Models;
 
-        public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
-    }
+public class ErrorViewModel
+{
+    public string? RequestId { get; set; }
+
+    public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
 }
