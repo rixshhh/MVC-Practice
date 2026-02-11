@@ -6,10 +6,15 @@ namespace MVC_practice.Controllers;
 
 public class StudentController : Controller
 {
+    private readonly StudentServices _studentServices;
+
+    public StudentController(StudentServices studentServices)
+    {
+        _studentServices = studentServices;
+    }
     public IActionResult Index()
     {
-        StudentServices studentServices = new();
-        var allStudentDetails = studentServices.GetStudents();
+        var allStudentDetails = _studentServices.GetStudents();
         return View(allStudentDetails);
     }
 
@@ -24,8 +29,7 @@ public class StudentController : Controller
     {
         if (!ModelState.IsValid) return View(students);
 
-        StudentServices addStudent = new();
-        var result = addStudent.CreateStudent(students);
+        var result = _studentServices.CreateStudent(students);
         if (result) return RedirectToAction(nameof(Index));
         return View();
     }

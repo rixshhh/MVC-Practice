@@ -5,13 +5,18 @@ namespace MVC_practice.Services;
 
 public sealed class CourseServices
 {
-    private readonly AppDbContext DbContext = new();
+    private readonly AppDbContext _DbContext;
+
+    public CourseServices(AppDbContext DbContext)
+    {
+        _DbContext = DbContext ?? throw new ArgumentNullException(nameof(DbContext));
+    }
 
     public IEnumerable<CourseViewModel> GetCourses()
     {
-        var course = DbContext.Courses
+        var course = _DbContext.Courses
             .GroupJoin(
-                DbContext.Subjects,
+                _DbContext.Subjects,
                 c => c.CourseID,
                 s => s.CourseID,
                 (c, subjects) => new CourseViewModel

@@ -15,11 +15,7 @@ public class AppDbContext : DbContext
 
     public DbSet<Fees> Fees { get; init; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    public AppDbContext(DbContextOptions<AppDbContext> options) : base(options)
     {
-        optionsBuilder.UseSqlServer(
-            "Server=IRSH\\SQLEXPRESS;Database=SIMS;Trusted_Connection=True;TrustServerCertificate=True"
-        );
-        base.OnConfiguring(optionsBuilder);
     }
 }

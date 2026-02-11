@@ -5,11 +5,15 @@ namespace MVC_practice.Services;
 
 public sealed class StudentServices
 {
-    private readonly AppDbContext DbContext = new();
+    private readonly AppDbContext _DbContext;
 
+    public StudentServices(AppDbContext DbContext)
+    {
+        _DbContext = DbContext ?? throw new ArgumentNullException(nameof(DbContext));
+    }
     public IEnumerable<StudentViewModel> GetStudents()
     {
-        IReadOnlyList<StudentViewModel> Students = DbContext.Students
+        IReadOnlyList<StudentViewModel> Students = _DbContext.Students
             .Select(s => new StudentViewModel
             {
                 StudentID = s.StudentID,
@@ -46,8 +50,8 @@ public sealed class StudentServices
             CreatedAt = DateTime.UtcNow.Date
         };
 
-        DbContext.Students.Add(createStudent);
-        DbContext.SaveChanges();
+        _DbContext.Students.Add(createStudent);
+        _DbContext.SaveChanges();
 
         return true;
     }

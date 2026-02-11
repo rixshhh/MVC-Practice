@@ -5,17 +5,22 @@ namespace MVC_practice.Services;
 
 public class AttendenceServices
 {
+    private readonly AppDbContext _DbContext;
+
+    public AttendenceServices(AppDbContext DbContext)
+    {
+        _DbContext = DbContext ?? throw new ArgumentNullException(nameof(DbContext));
+    }
     public IEnumerable<AttendenceViewModel> GetAttendenceDetails()
     {
-        AppDbContext DbContext = new();
 
         var attendanceData =
-            (from a in DbContext.Attendence
-                join s in DbContext.Students
+            (from a in _DbContext.Attendence
+                join s in _DbContext.Students
                     on a.StudentID equals s.StudentID
-                join sub in DbContext.Subjects
+                join sub in _DbContext.Subjects
                     on a.SubjectID equals sub.SubjectID
-                join f in DbContext.Faculty
+                join f in _DbContext.Faculty
                     on a.MarkedBy equals f.FacultyID
                 select new
                 {

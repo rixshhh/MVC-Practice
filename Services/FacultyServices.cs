@@ -5,11 +5,16 @@ namespace MVC_practice.Services;
 
 public class FacultyServices
 {
+    private readonly AppDbContext _DbContext;
+
+    public FacultyServices(AppDbContext DbContext)
+    {
+        _DbContext = DbContext ?? throw new ArgumentNullException(nameof(DbContext));
+    }
     public IEnumerable<FacultyViewModel> getFacultyDetails()
     {
-        AppDbContext DbContext = new();
 
-        IReadOnlyList<FacultyViewModel> faculty = DbContext.Faculty
+        IReadOnlyList<FacultyViewModel> faculty = _DbContext.Faculty
             .Select(f => new FacultyViewModel
             {
                 FacultyID = f.FacultyID,

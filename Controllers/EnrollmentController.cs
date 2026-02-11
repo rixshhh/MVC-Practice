@@ -5,10 +5,15 @@ namespace MVC_practice.Controllers;
 
 public class EnrollmentController : Controller
 {
-    public IActionResult Index()
+    private readonly EnrollmentServices _enrollmentServices;
+
+    public EnrollmentController(EnrollmentServices enrollmentServices)
     {
-        EnrollmentServices enrollmentServices = new();
-        var getEnrolledStudents = enrollmentServices.GetEnrolledStudents();
+        _enrollmentServices = enrollmentServices;
+    }
+    public IActionResult Index()
+    { 
+        var getEnrolledStudents = _enrollmentServices.GetEnrolledStudents();
         return View(getEnrolledStudents);
     }
 }

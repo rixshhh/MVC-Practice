@@ -5,10 +5,15 @@ namespace MVC_practice.Controllers;
 
 public class FacultyController : Controller
 {
+    private readonly FacultyServices _facultyServices;
+
+    public FacultyController(FacultyServices facultyServices )
+    {
+        _facultyServices = facultyServices;
+    }
     public IActionResult Index()
     {
-        FacultyServices facultyService = new();
-        var getFacultyDetails = facultyService.getFacultyDetails();
+        var getFacultyDetails = _facultyServices.getFacultyDetails();
         return View(getFacultyDetails);
     }
 }
