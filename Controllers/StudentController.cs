@@ -12,9 +12,10 @@ public class StudentController : Controller
     {
         _studentServices = studentServices;
     }
+
     public IActionResult Index()
     {
-        var allStudentDetails = _studentServices.GetStudents();
+        IEnumerable<StudentViewModel> allStudentDetails = _studentServices.GetStudents();
         return View(allStudentDetails);
     }
 
@@ -27,10 +28,17 @@ public class StudentController : Controller
     [HttpPost]
     public IActionResult Create(StudentViewModel students)
     {
-        if (!ModelState.IsValid) return View(students);
+        if (!ModelState.IsValid)
+        {
+            return View(students);
+        }
 
-        var result = _studentServices.CreateStudent(students);
-        if (result) return RedirectToAction(nameof(Index));
+        bool result = _studentServices.CreateStudent(students);
+        if (result)
+        {
+            return RedirectToAction(nameof(Index));
+        }
+
         return View();
     }
 }

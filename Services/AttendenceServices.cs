@@ -11,9 +11,9 @@ public class AttendenceServices
     {
         _DbContext = DbContext ?? throw new ArgumentNullException(nameof(DbContext));
     }
+
     public IEnumerable<AttendenceViewModel> GetAttendenceDetails()
     {
-
         var attendanceData =
             (from a in _DbContext.Attendence
                 join s in _DbContext.Students
@@ -31,7 +31,7 @@ public class AttendenceServices
                     MarkedBy = f.FacultyName
                 }).ToList();
 
-        var result = attendanceData
+        List<AttendenceViewModel> result = attendanceData
             .GroupBy(x => new { x.SubjectName, x.AttendanceDate, x.MarkedBy })
             .Select(g => new AttendenceViewModel
             {

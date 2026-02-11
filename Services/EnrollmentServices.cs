@@ -14,7 +14,7 @@ public class EnrollmentServices
 
     public IEnumerable<StudentEnrollmentViewModel> GetEnrolledStudents()
     {
-        var data =
+        List<StudentEnrollmentViewModel> data =
             (from s in _DbContext.Students
                 join e in _DbContext.Enrollments on s.StudentID equals e.StudentID
                 join c in _DbContext.Courses on e.CourseID equals c.CourseID
@@ -33,18 +33,15 @@ public class EnrollmentServices
             .Select(studentGroup => new StudentEnrollmentViewModel
             {
                 StudentName = studentGroup.First().StudentName,
-
                 Courses = studentGroup
                     .GroupBy(c => c.CourseId)
                     .Select(courseGroup => new StudentEnrollmentViewModel.CourseData
                     {
                         CourseName = courseGroup.First().CourseName,
-
                         Subjects = courseGroup
                             .Select(s => new StudentEnrollmentViewModel.SubjectData
                             {
-                                SubjectName = s.SubjectName,
-                                SubjectCode = s.SubjectCode
+                                SubjectName = s.SubjectName, SubjectCode = s.SubjectCode
                             })
                             .Distinct()
                             .ToList()

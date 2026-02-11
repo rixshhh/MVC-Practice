@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using MVC_practice.Models;
 using MVC_practice.Services;
 
 namespace MVC_practice.Controllers;
@@ -11,9 +12,10 @@ public class AttendenceController : Controller
     {
         _attendenceServices = attendenceServices;
     }
+
     public IActionResult Index()
     {
-        var getAttendenceDetails = _attendenceServices.GetAttendenceDetails();
+        IEnumerable<AttendenceViewModel> getAttendenceDetails = _attendenceServices.GetAttendenceDetails();
         return View(getAttendenceDetails);
     }
 }

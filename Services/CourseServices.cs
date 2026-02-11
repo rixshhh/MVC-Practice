@@ -14,7 +14,7 @@ public sealed class CourseServices
 
     public IEnumerable<CourseViewModel> GetCourses()
     {
-        var course = _DbContext.Courses
+        List<CourseViewModel> course = _DbContext.Courses
             .GroupJoin(
                 _DbContext.Subjects,
                 c => c.CourseID,

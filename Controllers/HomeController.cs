@@ -13,12 +13,13 @@ public class HomeController : Controller
     {
         _DbContext = DbContext;
     }
+
     public IActionResult Index()
     {
-        var totalStudents = _DbContext.Students.Count();
-        var totalFaculty = _DbContext.Faculty.Count();
-        var totalCourses = _DbContext.Courses.Count();
-        var totalRevenue = _DbContext.Fees.Sum(f => f.PaidAmount);
+        int totalStudents = _DbContext.Students.Count();
+        int totalFaculty = _DbContext.Faculty.Count();
+        int totalCourses = _DbContext.Courses.Count();
+        decimal totalRevenue = _DbContext.Fees.Sum(f => f.PaidAmount);
 
 
         ViewBag.TotalStudents = totalStudents;

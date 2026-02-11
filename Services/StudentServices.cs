@@ -11,6 +11,7 @@ public sealed class StudentServices
     {
         _DbContext = DbContext ?? throw new ArgumentNullException(nameof(DbContext));
     }
+
     public IEnumerable<StudentViewModel> GetStudents()
     {
         IReadOnlyList<StudentViewModel> Students = _DbContext.Students
@@ -35,7 +36,7 @@ public sealed class StudentServices
 
     public bool CreateStudent(StudentViewModel student)
     {
-        var createStudent = new Students
+        Students createStudent = new()
         {
             RollNumber = student.RollNumber,
             FirstName = student.FirstName,
