@@ -1,4 +1,3 @@
-
 # 🎓 SIMS – Student Information Management System
 
 A web-based **Student Information Management System (SIMS)** built using **ASP.NET MVC**, **Entity Framework**, and **SQL Server**.
