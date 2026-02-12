@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using MVC_practice.DTOs;
+using MVC_practice.Models;
 using MVC_practice.Services;
 
 namespace MVC_practice.Controllers;
@@ -17,7 +18,7 @@ public class StudentsAPIController : ControllerBase
     [Route("/api/StudentDetails")]
     public IActionResult GetAllStudent()
     {
-        var Students = _studentServices.GetStudents();
+        IEnumerable<StudentViewModel> Students = _studentServices.GetStudents();
         return Ok(Students);
     }
 
@@ -25,9 +26,12 @@ public class StudentsAPIController : ControllerBase
     [Route("/api/StudentDetails/{StudentID:int}")]
     public IActionResult GetStudentById(int StudentID)
     {
-        var student = _studentServices.GetStudentById(StudentID);
+        StudentsDTO? student = _studentServices.GetStudentById(StudentID);
 
-        if (student == null) return NotFound();
+        if (student == null)
+        {
+            return NotFound();
+        }
 
         return Ok(student);
     }
@@ -37,9 +41,12 @@ public class StudentsAPIController : ControllerBase
     [Route("/api/StudentDetails")]
     public IActionResult Create([FromBody] CreateStudentRequestDTO studentRequest)
     {
-        if (!ModelState.IsValid) return BadRequest(ModelState);
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
 
-        var result = _studentServices.CreateStudentRequest(studentRequest);
+        bool result = _studentServices.CreateStudentRequest(studentRequest);
         return Ok(result);
     }
 
@@ -48,9 +55,12 @@ public class StudentsAPIController : ControllerBase
     [Route("/api/StudentDetails/{StudentID:int}")]
     public IActionResult Update([FromBody] CreateStudentRequestDTO request, int StudentID)
     {
-        if (!ModelState.IsValid) return BadRequest(ModelState);
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
 
-        var student = _studentServices.UpdateStudent(StudentID, request);
+        StudentsDTO? student = _studentServices.UpdateStudent(StudentID, request);
         return student is null ? NotFound() : Ok(student);
     }
 }

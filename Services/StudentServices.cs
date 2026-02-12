@@ -1,4 +1,3 @@
-using Azure.Core;
 using MVC_practice.Data;
 using MVC_practice.DTOs;
 using MVC_practice.Models;
@@ -61,8 +60,12 @@ public sealed class StudentServices
 
     public StudentsDTO? GetStudentById(int StudentID)
     {
-        var student = _DbContext.Students.Find(StudentID);
-        if (student is null) return null;
+        Students? student = _DbContext.Students.Find(StudentID);
+        if (student is null)
+        {
+            return null;
+        }
+
         return new StudentsDTO(
             student.StudentID,
             student.RollNumber,
@@ -106,11 +109,12 @@ public sealed class StudentServices
     {
         try
         {
-            var student = _DbContext.Students.FirstOrDefault(s => s.RollNumber == studentRequest.RollNumber
-            );
+            Students? student = _DbContext.Students.FirstOrDefault(s => s.RollNumber == studentRequest.RollNumber);
 
             if (student is not null)
+            {
                 throw new Exception($"State with code {studentRequest.RollNumber} already exists.");
+            }
 
             student = new Students
             {
@@ -138,28 +142,34 @@ public sealed class StudentServices
         }
     }
 
-
     public StudentsDTO? UpdateStudent(int StudentID, CreateStudentRequestDTO studentRequest)
     {
         try
         {
             Students? student = _DbContext.Students.Find(StudentID);
 
-            if (student is null) return null;
+            if (student is null)
+            {
+                return null;
+            }
 
             // Roll Number
             bool rollNumberExists = _DbContext.Students
                 .Any(s => s.RollNumber == studentRequest.RollNumber && s.StudentID != StudentID);
 
             if (rollNumberExists)
+            {
                 throw new Exception($"Roll number '{studentRequest.RollNumber}' already exists.");
+            }
 
             // Email
             bool emailExists = _DbContext.Students
                 .Any(s => s.Email == studentRequest.Email && s.StudentID != StudentID);
 
             if (emailExists)
+            {
                 throw new Exception($"Email '{studentRequest.Email}' already exists.");
+            }
 
 
             student.RollNumber = studentRequest.RollNumber;

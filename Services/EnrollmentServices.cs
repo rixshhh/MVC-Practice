@@ -1,4 +1,4 @@
-﻿using MVC_practice.Data;
+using MVC_practice.Data;
 using MVC_practice.Models;
 
 namespace MVC_practice.Services;
