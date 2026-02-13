@@ -161,13 +161,21 @@ This project demonstrates:
 ## 📊 Sample Modules Covered
 
 ✔ Simple & Complex SELECT Queries
+
 ✔ JOINs (INNER / LEFT / RIGHT)
+
 ✔ Subqueries & CTEs
+
 ✔ Stored Procedures
+
 ✔ Functions
+
 ✔ Triggers
+
 ✔ Views
+
 ✔ Indexing
+
 ✔ Transactions
 
 ---
@@ -176,9 +184,3 @@ This project demonstrates:
 
 **Rishikesh Moon**
 Full Stack Developer (C# | .NET CORE | SQL SERVER)
-
-
-* 🔥 Industry-level README (resume-ready)
-* 🏢 Corporate style documentation
-* 📊 With ER diagram explanation
-* 🚀 GitHub optimized version with badges
